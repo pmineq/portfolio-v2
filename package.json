@@ -27,7 +27,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "cross-env XDG_CONFIG_HOME=.cloudflare-auth npx --yes wrangler@4 pages deploy build --project-name=minhye-portfolio --branch=main",
+    "login:cloudflare": "cross-env XDG_CONFIG_HOME=.cloudflare-auth npx --yes wrangler@4 login --scopes account:read user:read pages:write",
     "test:e2e": "playwright test",
     "lint": "eslint src --ext .ts,.tsx --max-warnings 0"
   },
@@ -74,7 +75,7 @@
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.1"
   },
-  "homepage": "https://pmineq.github.io/portfolio-v2",
+  "homepage": "https://minhye-portfolio.pages.dev",
   "overrides": {
     "react-scripts": {
       "typescript": "$typescript"

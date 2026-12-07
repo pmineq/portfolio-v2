@@ -4,7 +4,7 @@ UX Frontend Engineer 박민혜의 포트폴리오 웹사이트입니다.
 
 ## Demo
 
-[https://pmineq.github.io/portfolio-v2/](https://pmineq.github.io/portfolio-v2/)
+[https://minhye-portfolio.pages.dev/](https://minhye-portfolio.pages.dev/)
 
 ## Tech Stack
 
@@ -45,6 +45,23 @@ npm start
 # 빌드
 npm run build
 ```
+
+## Deployment
+
+Cloudflare Pages의 무료 정적 호스팅을 사용합니다. 프로젝트 이름은 `minhye-portfolio`이며,
+`zenco.top`의 서비스와 별도로 배포합니다.
+
+```bash
+# 최초 1회: 이 프로젝트 전용 Cloudflare 로그인 (Pages Write 권한 필요)
+npm run login:cloudflare
+
+# 포트폴리오를 빌드하고 운영 주소에 배포
+npm run deploy
+```
+
+로그인은 Git에서 제외한 `.cloudflare-auth/`에 저장하므로 다른 프로젝트의 Wrangler 로그인과
+분리됩니다. 이 프로젝트는 Direct Upload 방식입니다. GitHub에 커밋만 해서는 자동 배포되지
+않으며, 변경 사항을 공개하려면 `npm run deploy`를 실행해야 합니다.
 
 ## Verification
 
